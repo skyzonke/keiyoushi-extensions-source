@@ -61,7 +61,7 @@ class RaijinScans :
     private val nonceRegex = """"nonce"\s*:\s*"([^"]+)"""".toRegex()
     private val numberRegex = """(\d+)""".toRegex()
     private val descriptionScriptRegex = """content\.innerHTML = `([\s\S]+?)`;""".toRegex()
-    private val manifestPushRegex = """push\((\{.*\})\);""".toRegex()
+    private val manifestPushRegex = """push\((\{.*\})\);""".toRegex(RegexOption.DOT_MATCHES_ALL)
     private val imageExtRegex = """\.(webp|jpe?g|png|gif|avif)""".toRegex(RegexOption.IGNORE_CASE)
     private val json: Json by lazy {
         Json {
